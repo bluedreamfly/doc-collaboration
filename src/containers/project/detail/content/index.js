@@ -22,19 +22,21 @@ export default class DocContent extends Component {
 
   fetchDocumentDetail(document) {
     if (document) {
-      documentAPI.getDocumentDetail(document.id).then(res => {
-        let { title, description, interfaces } = res.data.data;
-
-        this.setState({ title, description, interfaces, docId: document.id });
-      });
+      documentAPI.getDocumentDetail(document.id)
+        .then(res => {
+          let { title, description, interfaces } = res.data.data;
+          this.setState({ title, description, interfaces, docId: document.id });
+        })
+        .catch(err => {
+          console.error('获取文档详情失败:', err);
+        });
     }
   }
 
   componentWillReceiveProps(nextProps) {
-    // console.log(nextProps.document);
     if (
       nextProps.document &&
-      (!this.props.document || nextProps.document.id != this.props.document.id)
+      (!this.props.document || nextProps.document.id !== this.props.document.id)
     ) {
       this.fetchDocumentDetail(nextProps.document);
     }
@@ -51,7 +53,6 @@ export default class DocContent extends Component {
   render() {
     const { interfaces, title, description, docId, visible } = this.state;
     const { projectId, dirId } = this.props;
-    console.log(docId);
     return (
       <div className="doc-content">
         <Input
@@ -134,18 +135,30 @@ export default class DocContent extends Component {
     let postData = { title, description, projectId };
     if (docId) {
       postData.id = docId;
-      documentAPI.updateDocument(postData).then(res => {
-        fetchProjectMenu();
-      });
+      documentAPI.updateDocument(postData)
+        .then(res => {
+          if (res.data.code === 0) {
+            fetchProjectMenu();
+          }
+        })
+        .catch(err => {
+          console.error('更新文档失败:', err);
+        });
     } else {
       postData.dirId = dirId;
-      documentAPI.addDocument(postData).then(res => {
-        fetchProjectMenu();
-        setData({ isAdd: false, document: res.data.data });
-        this.setState({
-          docId: res.data.data.id
+      documentAPI.addDocument(postData)
+        .then(res => {
+          if (res.data.code === 0) {
+            fetchProjectMenu();
+            setData({ isAdd: false, document: res.data.data });
+            this.setState({
+              docId: res.data.data.id
+            });
+          }
+        })
+        .catch(err => {
+          console.error('添加文档失败:', err);
         });
-      });
     }
   };
 }

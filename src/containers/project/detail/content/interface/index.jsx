@@ -113,7 +113,6 @@ export default class DocInterface extends Component {
     const data = this.props.data;
     const docId = this.props.docId;
     let result;
-    console.log(reqParams, res);
     let postData = {
       title,
       path: url,
@@ -123,15 +122,21 @@ export default class DocInterface extends Component {
       type: 1,
       method
     };
-    
+
     if (!data.id) {
       result = interfaceAPI.addInterface(postData);
     } else {
       postData.id = data.id;
       result = interfaceAPI.updateInterface(postData);
     }
-    result.then(res => {
-
-    })
+    result
+      .then(res => {
+        if (res.data.code === 0) {
+          // 接口保存成功
+        }
+      })
+      .catch(err => {
+        console.error('保存接口失败:', err);
+      });
   };
 }

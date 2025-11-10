@@ -1,29 +1,35 @@
 import React, { Component } from 'react';
-import { Modal } from 'antd';
+import { Modal, Spin } from 'antd';
 import projectAPI from 'api/project'
 import ProjectList from './list';
 import AddProject from './add';
 import './style.scss';
 
-console.log(projectAPI);
-
 export default class Project extends Component {
   state = {
     list: [],
-    modalVisible: false
+    modalVisible: false,
+    loading: false
   };
 
   componentDidMount() {
-    projectAPI.fetchProjects().then(res => {
-      this.setState({list: res.data.data || []})
-    })
+    this.setState({ loading: true });
+    projectAPI.fetchProjects()
+      .then(res => {
+        this.setState({list: res.data.data || [], loading: false})
+      })
+      .catch(err => {
+        console.error('获取项目列表失败:', err);
+        this.setState({ loading: false });
+      })
   }
 
   render() {
-    const { list, modalVisible } = this.state;
+    const { list, modalVisible, loading } = this.state;
     return (
       <div className="project">
-        <ProjectList list={list} addProject={() => this.setState({modalVisible: true})}/>
+        <Spin spinning={loading}>
+          <ProjectList list={list} addProject={() => this.setState({modalVisible: true})}/>
         <Modal
           title="添加项目"
           onCancel={() => this.setState({ modalVisible: false })}
@@ -32,19 +38,27 @@ export default class Project extends Component {
         >
           <AddProject addProject={this.addProject}/>
         </Modal>
+        </Spin>
       </div>
     );
   }
 
   addProject = (values) => {
-
     let { name } = values;
-    projectAPI.addProject({name}).then(res => {
-      let plist = this.state.list.slice(0);
-      plist.push(res.data.data || {})
-      this.setState({list: plist, modalVisible: false})
-    })
-
-    
+    this.setState({ loading: true });
+    projectAPI.addProject({name})
+      .then(res => {
+        if (res.data.code === 0) {
+          let plist = this.state.list.slice(0);
+          plist.push(res.data.data || {})
+          this.setState({list: plist, modalVisible: false, loading: false})
+        } else {
+          this.setState({ loading: false });
+        }
+      })
+      .catch(err => {
+        console.error('添加项目失败:', err);
+        this.setState({ loading: false });
+      })
   };
 }

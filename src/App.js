@@ -22,8 +22,6 @@ class App extends Component {
               <Menu.Item key="1">
                 <Link to="/project">项目</Link>
               </Menu.Item>
-              <Menu.Item key="2">1111</Menu.Item>
-              <Menu.Item key="3">22222</Menu.Item>
             </Menu>
             <div className="app__header__userinfo">
               <img
@@ -31,7 +29,7 @@ class App extends Component {
                 alt="avator"
                 src="//tva4.sinaimg.cn/crop.52.17.156.156.180/a7c74231jw8f7d9zqcjz4j2064064a9z.jpg"
               />
-              <span className="name">hzh</span>
+              <span className="name">用户</span>
             </div>
           </Header>
           <Content className="app__content">

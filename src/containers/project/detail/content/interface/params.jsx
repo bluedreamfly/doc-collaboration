@@ -135,9 +135,6 @@ export default class HttpParams extends Component {
               shape="circle"
               icon="plus"
             />
-            {/*<Button onClick={this.log} type="primary" icon="plus">
-              log
-            </Button>*/}
           </div>}
       />
     );
@@ -208,7 +205,7 @@ export default class HttpParams extends Component {
     let newData = this.state.data.slice(0);
     if (field) {
       newData[index][field] = e;
-      COMPOSITE_TYPES.indexOf(e) == -1 && (newData[index].subFields = [])
+      COMPOSITE_TYPES.indexOf(e) === -1 && (newData[index].subFields = [])
     } else {
       newData[index][e.target.name] = e.target.value;
     }
@@ -221,9 +218,4 @@ export default class HttpParams extends Component {
       }
     );
   }
-
-  log = () => {
-    console.log(this.state);
-    console.log(this.props.data)
-  };
 }

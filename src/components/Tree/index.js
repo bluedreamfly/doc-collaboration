@@ -111,7 +111,7 @@ export default class Tree extends Component {
   }
 
   saveRename = (e, item) => {
-    if (e.key == 'Enter'){
+    if (e.key === 'Enter'){
       item.isRename = false;
       this.setState({
         data: this.state.data
@@ -147,7 +147,7 @@ export default class Tree extends Component {
 
   opTreeNode = (e) => {
     const { currentParent, currentNode } = this.state;
-    if (e.key == 'rename') {
+    if (e.key === 'rename') {
       this.clearSelect(this.state.data, 'isRename');
       currentNode.isRename = true;
       this.setState({
@@ -155,6 +155,5 @@ export default class Tree extends Component {
       })
     }
     this.props.opTreeNode(e.key, currentParent, currentNode);
-    console.log(e.key);
   }
 }

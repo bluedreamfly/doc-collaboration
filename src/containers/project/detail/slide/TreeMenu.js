@@ -99,7 +99,6 @@ export default class TreeMenu extends React.Component {
       type,
       currentNode
     } = this.state;
-    // console.log(type, currentNode, selectedKeys);
     const loop = (data, parent) =>
       data.map(item => {
         if (!item.isDoc && item.children && item.children.length > 0) {
@@ -155,20 +154,19 @@ export default class TreeMenu extends React.Component {
   }
 
   saveRename = (e, data, parent) => {
-    console.log(data, parent);
     let { type } = this.state;
-    if (e.key == 'Enter') {
+    if (e.key === 'Enter') {
       this.setState({
         currentNode: null
       });
-      if (data.originName == data.name) return;
-      if (type == 'edit') {
+      if (data.originName === data.name) return;
+      if (type === 'edit') {
         this.props.opTreeNode('rename_save', null, data);
       }
-      if (type == 'add_dir') {
+      if (type === 'add_dir') {
         this.props.opTreeNode('add_dir', parent, data);
       }
-      if (type == 'add_doc') {
+      if (type === 'add_doc') {
         this.props.opTreeNode('add_doc', parent, data);
       }
     }
@@ -190,12 +188,11 @@ export default class TreeMenu extends React.Component {
       this.props.opTreeNode('add_doc', parent, data);
       return;
     }
-    if (type == 'delete') {
+    if (type === 'delete') {
       this.props.opTreeNode('delete', parent, data);
       return;
     }
     if (type === 'add_dir') {
-      // console.log(data);
       let newDir = {
         id: guid(),
         name: '',
@@ -212,11 +209,10 @@ export default class TreeMenu extends React.Component {
   };
 
   selectNode = (selectedKeys, e) => {
-    // console.log(e);
     let currentKey = e.node.props.eventKey;
     let keys = this.state.expandedKeys.slice(0);
     let index = keys.indexOf(currentKey);
-    if (index == -1) {
+    if (index === -1) {
       keys.push(currentKey);
     } else {
       let index = keys.indexOf(currentKey);
@@ -240,7 +236,6 @@ export default class TreeMenu extends React.Component {
   };
 
   onDragEnter = info => {
-    console.log(info.expandedKeys);
     // expandedKeys 需要受控时设置
     // this.setState({
     //   expandedKeys: info.expandedKeys,
