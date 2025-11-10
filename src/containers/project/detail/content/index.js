@@ -33,14 +33,14 @@ export default class DocContent extends Component {
     }
   }
 
-  componentWillReceiveProps(nextProps) {
+  componentDidUpdate(prevProps) {
     if (
-      nextProps.document &&
-      (!this.props.document || nextProps.document.id !== this.props.document.id)
+      this.props.document &&
+      (!prevProps.document || this.props.document.id !== prevProps.document.id)
     ) {
-      this.fetchDocumentDetail(nextProps.document);
+      this.fetchDocumentDetail(this.props.document);
     }
-    if (!nextProps.document && nextProps.isAdd) {
+    if (!this.props.document && this.props.isAdd && (prevProps.document || !prevProps.isAdd)) {
       this.setState({
         title: '',
         description: '',
@@ -105,7 +105,7 @@ export default class DocContent extends Component {
         { visible && <Modal
           title="导入数据"
           width="60%"
-          visible={visible}
+          open={visible}
           footer={null}
           onCancel={() => this.setState({ visible: false })}
         >

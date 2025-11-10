@@ -34,7 +34,7 @@ export default class Project extends Component {
           title="添加项目"
           onCancel={() => this.setState({ modalVisible: false })}
           footer={null}
-          visible={modalVisible}
+          open={modalVisible}
         >
           <AddProject addProject={this.addProject}/>
         </Modal>

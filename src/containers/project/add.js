@@ -4,40 +4,32 @@ import {
   Input,
   Button
 } from 'antd';
-const FormItem = Form.Item;
 
 class AddProject extends Component {
-  handleSubmit = e => {
-    e.preventDefault();
-    this.props.form.validateFields((err, values) => {
-      if (!err) {
-        this.props.addProject(values);
-      }
-    });
+  handleFinish = (values) => {
+    this.props.addProject(values);
   };
+
   render() {
-    const { getFieldDecorator } = this.props.form;
     const formItemLayout = {
       labelCol: { span: 6 },
       wrapperCol: { span: 14 }
     };
     return (
-      <Form onSubmit={this.handleSubmit}>
-        <FormItem {...formItemLayout} label="项目名">
-          {getFieldDecorator('name')(
-            <Input />
-          )}
-        </FormItem>
-        <FormItem wrapperCol={{ span: 12, offset: 6 }}>
+      <Form onFinish={this.handleFinish}>
+        <Form.Item {...formItemLayout} label="项目名" name="name">
+          <Input />
+        </Form.Item>
+        <Form.Item wrapperCol={{ span: 12, offset: 6 }}>
           <Button type="primary" htmlType="submit">
             添加
           </Button>
-        </FormItem>
+        </Form.Item>
       </Form>
     );
   }
 }
 
-export default Form.create()(AddProject);
+export default AddProject;
 
 

@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
-import { Button, Icon, message, Spin } from 'antd';
+import { Button, message, Spin } from 'antd';
+import { useParams } from 'react-router-dom';
 import projectAPI from 'api/project';
 import directoryAPI from 'api/directory';
 import documentAPI from 'api/document';
@@ -8,7 +9,7 @@ import DocContent from './content';
 
 import './style.scss';
 
-export default class ProjectDetail extends Component {
+class ProjectDetail extends Component {
   state = {
     menuData: null,
     isAdd: false,
@@ -22,7 +23,7 @@ export default class ProjectDetail extends Component {
   }
 
   fetchProjectMenu = () => {
-    const { id } = this.props.match.params;
+    const { id } = this.props.params;
     this.setState({ loading: true });
     projectAPI.getProjectMenu(id)
       .then(res => {
@@ -39,7 +40,7 @@ export default class ProjectDetail extends Component {
 
   render() {
     const { menuData, isAdd, directory, document, loading } = this.state;
-    const { id } = this.props.match.params;
+    const { id } = this.props.params;
     return (
       <Spin spinning={loading}>
         <div className="project-detail">
@@ -66,7 +67,7 @@ export default class ProjectDetail extends Component {
   }
 
   opTreeNode = (type, parent, current) => {
-    const { id } = this.props.match.params;
+    const { id } = this.props.params;
     if (type === 'add_doc') {
       this.setState({
         isAdd: true,
@@ -145,4 +146,10 @@ export default class ProjectDetail extends Component {
       }
     }
   };
+}
+
+// Wrapper component to use React Router hooks with class component
+export default function ProjectDetailWrapper(props) {
+  const params = useParams();
+  return <ProjectDetail {...props} params={params} />;
 }

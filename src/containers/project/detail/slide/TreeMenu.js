@@ -1,5 +1,14 @@
 import React from 'react';
-import { Tree, Icon, Button, Input } from 'antd';
+import { Tree, Button, Input } from 'antd';
+import {
+  FileOutlined,
+  FolderOutlined,
+  FolderOpenOutlined,
+  FolderAddOutlined,
+  FileAddOutlined,
+  EditOutlined,
+  DeleteOutlined
+} from '@ant-design/icons';
 import { guid } from 'util/base';
 
 const TreeNode = Tree.TreeNode;
@@ -19,7 +28,7 @@ const MenuTitle = ({ data, handleNode, handleChange, parent, saveRename }) => {
   let { isDoc, name, isOpen, isSelected, isEdit } = data;
   return (
     <div className="menu-title">
-      <Icon type={isDoc ? 'file' : isOpen ? 'folder-open' : 'folder'} />
+      {isDoc ? <FileOutlined /> : isOpen ? <FolderOpenOutlined /> : <FolderOutlined />}
       <span className="doc-tree__node__title">
         {isEdit
           ? <Input
@@ -35,7 +44,7 @@ const MenuTitle = ({ data, handleNode, handleChange, parent, saveRename }) => {
         <div className="menu-title__op">
           {!isDoc &&
             <Button
-              icon="folder-add"
+              icon={<FolderAddOutlined />}
               onClick={e => handleNode(e, 'add_dir', data, parent)}
               shape="circle"
               type="primary"
@@ -43,21 +52,21 @@ const MenuTitle = ({ data, handleNode, handleChange, parent, saveRename }) => {
             />}
           {!isDoc &&
             <Button
-              icon="file-add"
+              icon={<FileAddOutlined />}
               onClick={e => handleNode(e, 'add_doc', data, parent)}
               shape="circle"
               type="primary"
               size="small"
             />}
           <Button
-            icon="edit"
+            icon={<EditOutlined />}
             shape="circle"
             type="primary"
             onClick={e => handleNode(e, 'edit', data)}
             size="small"
           />
           <Button
-            icon="delete"
+            icon={<DeleteOutlined />}
             shape="circle"
             type="primary"
             size="small"
@@ -85,10 +94,12 @@ export default class TreeMenu extends React.Component {
     });
   }
 
-  componentWillReceiveProps(nextProps) {
-    this.setState({
-      data: nextProps.data.children
-    });
+  componentDidUpdate(prevProps) {
+    if (prevProps.data !== this.props.data) {
+      this.setState({
+        data: this.props.data.children
+      });
+    }
   }
 
   render() {

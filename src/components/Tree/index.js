@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
-import { Button, Icon, Menu, Dropdown, Input } from 'antd';
+import { Button, Menu, Dropdown, Input } from 'antd';
+import { FileOutlined, FolderOutlined, MenuFoldOutlined } from '@ant-design/icons';
 import './style.scss';
 
 const RENAME = 'rename';
@@ -25,11 +26,10 @@ export default class Tree extends Component {
     currentNode: null
   };
 
-  componentWillReceiveProps(nextProps) {
-    // console.log(nextProps.data, this.props.data)
-    // if (nextProps.data != this.props.data) {
-      this.setState({data: nextProps.data})
-    // }
+  componentDidUpdate(prevProps) {
+    if (prevProps.data !== this.props.data) {
+      this.setState({data: this.props.data})
+    }
   }
 
   componentDidMount() {
@@ -87,7 +87,7 @@ export default class Tree extends Component {
                   onClick={() => this.selectNode(data, item)}
                 >
                   <span style={color}>
-                    {<Icon type={item.isDoc ? 'file' : 'folder'} />}
+                    {item.isDoc ? <FileOutlined /> : <FolderOutlined />}
                     { !item.isRename ? <span className="doc-tree__node__title" >
                       {item.name}
                     </span> : <Input value={item.name} onKeyPress={(e) => this.saveRename(e, item)} onChange={(e) => this.rename(e, item)} style={{width: 150}}/>}
@@ -98,7 +98,7 @@ export default class Tree extends Component {
                       overlay={this.generateDropDown(item)}
                       trigger={['hover']}
                     >
-                      <Icon type="menu-fold" />
+                      <MenuFoldOutlined />
                     </Dropdown>}
                 </div>
                 {this.generateNav(item)}

@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { Layout, Menu } from 'antd';
-import { Route, Link } from 'react-router-dom';
+import { Routes, Route, Link } from 'react-router-dom';
 import Project from './containers/project';
 import ProjectDetail from 'containers/project/detail';
 import './App.scss';
@@ -9,6 +9,13 @@ const { Header, Content } = Layout;
 
 class App extends Component {
   render() {
+    const menuItems = [
+      {
+        key: '1',
+        label: <Link to="/project">项目</Link>
+      }
+    ];
+
     return (
       <div className="app">
         <Layout className="app__container">
@@ -18,11 +25,8 @@ class App extends Component {
               mode="horizontal"
               defaultSelectedKeys={['1']}
               className="app__header__menu"
-            >
-              <Menu.Item key="1">
-                <Link to="/project">项目</Link>
-              </Menu.Item>
-            </Menu>
+              items={menuItems}
+            />
             <div className="app__header__userinfo">
               <img
                 className="avator"
@@ -33,8 +37,10 @@ class App extends Component {
             </div>
           </Header>
           <Content className="app__content">
-            <Route path="/project" exact component={Project} />
-            <Route path="/project/:id" component={ProjectDetail} />
+            <Routes>
+              <Route path="/project" element={<Project />} />
+              <Route path="/project/:id" element={<ProjectDetail />} />
+            </Routes>
           </Content>
         </Layout>
       </div>

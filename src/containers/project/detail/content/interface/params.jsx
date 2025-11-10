@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { Button, Table, Input, Select } from 'antd';
+import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { guid } from 'util/base';
 const Option = Select.Option;
 
@@ -70,7 +71,7 @@ const columns = function() {
       render(value, record, index) {
         return (
           <div>
-            <Button type="primary" onClick={() => self.delField(index)} shape="circle" icon="delete" />
+            <Button type="primary" onClick={() => self.delField(index)} shape="circle" icon={<DeleteOutlined />} />
           </div>
         );
       }
@@ -103,8 +104,10 @@ export default class HttpParams extends Component {
     }
   }
   
-  componentWillReceiveProps(nextProps) {
-    this.handlePropsData(nextProps.data);
+  componentDidUpdate(prevProps) {
+    if (prevProps.data !== this.props.data) {
+      this.handlePropsData(this.props.data);
+    }
   }
 
 
@@ -133,7 +136,7 @@ export default class HttpParams extends Component {
               onClick={this.addField}
               type="primary"
               shape="circle"
-              icon="plus"
+              icon={<PlusOutlined />}
             />
           </div>}
       />
